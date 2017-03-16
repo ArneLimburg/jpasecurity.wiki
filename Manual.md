@@ -75,8 +75,8 @@ One predefined way to provide access rules in JPA Security is via a file called 
     <access-rule>...</access-rule>
     ...
   </persistence-unit>
-</security>
-        `
+</security>`
+
 ### Access rules via Annotations
 
 The other predefined way to provide access rules in JPA Security is via Annotations. You may annotate your entity classes with one of the following two annotations: javax.annotation.security.RolesAllowed and net.sf.jpasecurity.security.rules.Permit.
