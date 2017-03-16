@@ -63,9 +63,11 @@ With JPA Security there are two predefined ways to provide access rules: via XML
 
 ### Access rules via XML
 
+
 One predefined way to provide access rules in JPA Security is via a file called security.xml, which is located in the META-INF directory of your application. Below is an example of the structure of such file:
 
-`<security xmlns="http://jpasecurity.sf.net/xml/ns/security"
+
+'<security xmlns="http://jpasecurity.sf.net/xml/ns/security"
           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
           xsi:schemaLocation="http://jpasecurity.sf.net/xml/ns/security
                               http://jpasecurity.sf.net/xml/ns/security/security_1_0.xsd"
@@ -75,7 +77,7 @@ One predefined way to provide access rules in JPA Security is via a file called 
     <access-rule>...</access-rule>
     ...
   </persistence-unit>
-</security>`
+</security>'
 
 ### Access rules via Annotations
 
