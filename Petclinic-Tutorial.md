@@ -12,7 +12,12 @@ And these are the concrete requirements:
 * Vets must be able to maintain their visits, add comments and filter by owner or pet.
 
 # Setup 
-The application developed in this tutorial is based on the petclinic-sample of the Spring Framework. Please download spring-framework-3.0.6-with-docs.zip [from here](http://www.springsource.com/download/community?project=Spring%20Framework) from here. This tutorial was written with the sample delivered with version 3.0.6 of the Spring Framework and may or may not work with other versions. In the zip-file within the base-folder spring-framework-2.5.6/ you find a folder named samples. Within that folder there is a folder named petclinic. Please unpack this folder. It is the only folder we need from that zip.
+The application developed in this tutorial is based on the petclinic-sample of the Spring Framework. 
+
+Please clone the following repository: 	
+`git clone https://github.com/SpringSource/spring-petclinic.git`
+
+Please download spring-framework-3.0.6-with-docs.zip [from here](http://www.springsource.com/download/community?project=Spring%20Framework) from here. This tutorial was written with the sample delivered with version 3.0.6 of the Spring Framework and may or may not work with other versions. In the zip-file within the base-folder spring-framework-2.5.6/ you find a folder named samples. Within that folder there is a folder named petclinic. Please unpack this folder. It is the only folder we need from that zip.
 
 Like in the simple-tutorial we want to use maven 3 to build and deploy our application. So the first step is to put a pom.xml file into the folder petclinic with the following content.
 
