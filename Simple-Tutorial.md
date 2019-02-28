@@ -14,7 +14,6 @@ This created a directory called jpasecurity-simple-sample with a file named pom.
 
 Our sample shall be compiled and executed with Java 7 and shall be packed into an executable jar file. In order to configure Maven to do so, we have to add the following configuration to the pom.xml before the `<dependencies>` section:
 
-
  
 ```xml
 <build>
@@ -22,8 +21,8 @@ Our sample shall be compiled and executed with Java 7 and shall be packed into a
     <plugin>
       <artifactId>maven-compiler-plugin</artifactId>
       <configuration>
-        <source>1.5</source>
-        <target>1.5</target>
+        <source>1.7</source>
+        <target>1.7</target>
       </configuration>
     </plugin>
     <plugin>
@@ -33,7 +32,7 @@ Our sample shall be compiled and executed with Java 7 and shall be packed into a
           <manifest>
             <addClasspath>true</addClasspath>
             <classpathPrefix>lib</classpathPrefix>
-            <mainClass>net.sf.jpasecurity.sample.simple.App</mainClass>
+            <mainClass>net.sf.jpasecurity.App</mainClass>
           </manifest>
         </archive>
       </configuration>
@@ -57,13 +56,16 @@ Our sample shall be compiled and executed with Java 7 and shall be packed into a
 </build>
 ```
 
+
 You can now compile our project by issuing the following Maven command from within the jpasecurity-simple-sample folder:
 `mvn package`
 
 If everything is configured correctly this command should end with something like "BUILD SUCCESSFUL" and you can start our application by issueing the following command:
-    
-`cd target 
-target java -jar jpasecurity-simple-sample-1.0-SNAPSHOT.jar
-`
+
+```console    
+cd target 
+java -jar jpasecurity-simple-sample-1.0-SNAPSHOT.jar
+```
+
 If you now see the output "Hello World!" you have successfully set up this sample.
 
