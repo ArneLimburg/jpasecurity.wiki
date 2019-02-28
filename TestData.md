@@ -59,6 +59,7 @@ public static void main(String[] args) {
   EntityManagerFactory entityManagerFactory = Persistence.createEntityManagerFactory("contacts");
   createUsers(entityManagerFactory);
   displayUserCount(entityManagerFactory);
+  entityManagerFactory.close();
 }
 ```
 
