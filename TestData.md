@@ -74,3 +74,52 @@ Now again change into the `target` folder and execute our application to see the
 ```console
 java -jar jpasecurity-simple-sample-1.0-SNAPSHOT.jar
 ```
+
+As we can see from the output, there are really two users in the database. Now we can create contacts for these users:
+
+```java
+public static void createContacts(EntityManagerFactory entityManagerFactory) {
+  EntityManager entityManager;
+
+  entityManager = entityManagerFactory.createEntityManager();
+  entityManager.getTransaction().begin();
+  User john = (User)entityManager.createQuery("SELECT user FROM User user WHERE user.name = 'John'").getSingleResult();
+  User mary = (User)entityManager.createQuery("SELECT user FROM User user WHERE user.name = 'Mary'").getSingleResult();
+  entityManager.persist(new Contact(john, "peter@jpasecurity.sf.net"));
+  entityManager.persist(new Contact(john, "0 12 34 - 56 789"));
+  entityManager.persist(new Contact(mary, "paul@jpasecurity.sf.net"));
+  entityManager.persist(new Contact(mary, "12 34 56 78 90"));
+  entityManager.getTransaction().commit();
+  entityManager.close();
+}
+```
+
+Let's see if all four contacts are there: 
+
+```java
+public static void displayContactCount(EntityManagerFactory entityManagerFactory) {
+  EntityManager entityManager;
+
+  entityManager = entityManagerFactory.createEntityManager();
+  entityManager.getTransaction().begin();
+  List<Contact> contacts = entityManager.createQuery("SELECT contact FROM Contact contact").getResultList();
+  System.out.println("contacts.size = " + contacts.size());
+  entityManager.getTransaction().commit();
+  entityManager.close();
+}
+ ```
+
+Again we add the method to our main and see the output: 
+
+```java
+public static void main(String[] args) {
+  EntityManagerFactory entityManagerFactory = Persistence.createEntityManagerFactory("contacts");
+  createUsers(entityManagerFactory);
+  displayUserCount(entityManagerFactory);
+  createContacts(entityManagerFactory);
+  displayContactCount(entityManagerFactory);
+  entityManagerFactory.close();
+}
+ ```
+
+As we can see from the output: All contacts are persisted. Now it's time for some security. 
